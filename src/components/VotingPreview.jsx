@@ -9,9 +9,9 @@ import SantaHat from './SantaHat';
 
 // Drei Tiere, die neugierig über den Rand der Liste schauen
 const PEEKERS = [
-    { src: '/avatars/peek-baer.svg', cls: 'w-[100px] sm:w-[120px] -rotate-6 translate-y-2', delay: 0 },
-    { src: '/avatars/peek-koala.svg', cls: 'w-[112px] sm:w-[136px] z-10', delay: 0.15 },
-    { src: '/avatars/peek-fuchs.svg', cls: 'w-[100px] sm:w-[120px] rotate-6 translate-y-1', delay: 0.3 },
+    { src: '/avatars/peek-baer.svg', cls: 'w-[100px] sm:w-[120px] -rotate-6 translate-y-2', delay: 0, hat: 'left-[28%] top-[2%] w-[44%]' },
+    { src: '/avatars/peek-koala.svg', cls: 'w-[112px] sm:w-[136px] z-10', delay: 0.15, hat: 'left-[28%] top-[5%] w-[44%]' },
+    { src: '/avatars/peek-fuchs.svg', cls: 'w-[100px] sm:w-[120px] rotate-6 translate-y-1', delay: 0.3, hat: 'left-[29%] top-[1%] w-[42%]' },
 ];
 
 /**
@@ -64,7 +64,7 @@ export default function VotingPreview({ xmas = false }) {
                             transition={{ type: 'spring', stiffness: 220, damping: 18, delay: p.delay }}
                         >
                             <img src={p.src} alt="" className="w-full h-auto drop-shadow-sm" />
-                            {xmas && <SantaHat className="absolute left-[26%] -top-[3%] w-[46%] rotate-[14deg] drop-shadow-sm" />}
+                            {xmas && <SantaHat className={`absolute ${p.hat} rotate-[12deg] drop-shadow-sm`} />}
                         </motion.div>
                     ))}
                 </div>
