@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import BetaTestBanner from '../components/BetaTestBanner';
 import VotingPreview from '../components/VotingPreview';
+import Snowfall from '../components/Snowfall';
+import { isChristmasSeason } from '../utils/season';
 
 const container = {
     hidden: { opacity: 0 },
@@ -23,6 +25,7 @@ const item = {
 
 export default function Home() {
     const [currentPhase, setCurrentPhase] = useState('submission');
+    const [xmas] = useState(() => isChristmasSeason());
 
     useEffect(() => {
         const fetchPhase = async () => {
@@ -54,6 +57,8 @@ export default function Home() {
 
     return (
         <div className="w-full max-w-6xl mx-auto">
+            {/* Weihnachtsstimmung: nur im Dezember */}
+            {xmas && <Snowfall />}
             {/* Hero Section */}
             <section className="isolate text-center pt-8 pb-14 sm:py-16 lg:pt-0 lg:pb-[14vh] lg:min-h-[calc(100svh-5rem)] lg:flex lg:flex-col lg:items-center lg:justify-center relative">
                 <motion.div
@@ -139,7 +144,7 @@ export default function Home() {
             <BetaTestBanner />
 
             {/* Live: die führenden Ideen, mit neugierigen Tieren */}
-            <VotingPreview />
+            <VotingPreview xmas={xmas} />
 
             {/* ---------- Warum GoodVibes ---------- */}
             <section className="pb-16 sm:pb-24 scroll-mt-24" aria-labelledby="warum-heading">

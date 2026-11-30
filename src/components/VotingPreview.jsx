@@ -5,6 +5,7 @@ import { ChevronRight, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { getCategoryLabel } from '../utils/categories';
 import { projectAvatarUrl } from '../utils/avatar';
+import SantaHat from './SantaHat';
 
 // Drei Tiere, die neugierig über den Rand der Liste schauen
 const PEEKERS = [
@@ -17,7 +18,7 @@ const PEEKERS = [
  * "Gerade in der Abstimmung" – die drei führenden Ideen, live aus der Datenbank.
  * Zeigt bewusst keine Stimmenzahlen (das Ergebnis sieht man erst nach der eigenen Stimme).
  */
-export default function VotingPreview() {
+export default function VotingPreview({ xmas = false }) {
     const reduce = useReducedMotion();
     const [ideas, setIdeas] = useState(null);
 
@@ -54,16 +55,17 @@ export default function VotingPreview() {
                 {/* Tiere schauen über den Rand */}
                 <div aria-hidden="true" className="relative flex justify-center items-end -space-x-6 sm:-space-x-7 -mb-[34px] sm:-mb-[40px] pointer-events-none select-none">
                     {PEEKERS.map((p) => (
-                        <motion.img
+                        <motion.div
                             key={p.src}
-                            src={p.src}
-                            alt=""
-                            className={`relative ${p.cls} drop-shadow-sm`}
+                            className={`relative ${p.cls}`}
                             initial={reduce ? false : { y: 40, opacity: 0 }}
                             whileInView={{ y: 0, opacity: 1 }}
                             viewport={{ once: true, margin: '-40px' }}
                             transition={{ type: 'spring', stiffness: 220, damping: 18, delay: p.delay }}
-                        />
+                        >
+                            <img src={p.src} alt="" className="w-full h-auto drop-shadow-sm" />
+                            {xmas && <SantaHat className="absolute left-[26%] -top-[3%] w-[46%] rotate-[14deg] drop-shadow-sm" />}
+                        </motion.div>
                     ))}
                 </div>
 
