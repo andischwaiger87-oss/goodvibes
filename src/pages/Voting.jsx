@@ -17,7 +17,7 @@ export default function Voting() {
     const [voteGoal, setVoteGoal] = useState(100);
     const [showHowTo, setShowHowTo] = useState(false);
     const [filter, setFilter] = useState('all');
-    const [sort, setSort] = useState('votes');
+    const [sort, setSort] = useState('new'); // Standard: neueste Ideen zuerst
 
     useEffect(() => {
         fetchPhaseAndProjects();
@@ -85,10 +85,13 @@ export default function Voting() {
 
     const visible = useMemo(() => {
         const list = projects.filter((p) => filter === 'all' || p.category === filter || p.status === 'rejected');
-        if (sort === 'new') {
-            return [...list].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-        }
-        return list;
+        // Eigene abgelehnte Ideen bleiben oben, danach nach gewählter Sortierung
+        const rejectedFirst = (a, b) => (a.status === 'rejected') === (b.status === 'rejected') ? 0 : a.status === 'rejected' ? -1 : 1;
+        return [...list].sort((a, b) =>
+            rejectedFirst(a, b) || (sort === 'new'
+                ? new Date(b.created_at) - new Date(a.created_at)
+                : (b.votes || 0) - (a.votes || 0))
+        );
     }, [projects, filter, sort]);
 
     const handleVoteUpdate = (projectId) => {
@@ -203,7 +206,7 @@ export default function Voting() {
                         </div>
                         <div className="mt-3 px-4 sm:px-0 flex items-center gap-1 text-sm" role="group" aria-label="Sortierung">
                             <span className="text-slate-400 mr-1">Sortieren:</span>
-                            {[['votes', 'Beliebt'], ['new', 'Neu']].map(([key, label]) => (
+                            {[['new', 'Neu'], ['votes', 'Beliebt']].map(([key, label]) => (
                                 <button
                                     key={key} type="button" onClick={() => setSort(key)} aria-pressed={sort === key}
                                     className={cn('min-h-[36px] px-3 rounded-full font-semibold transition-colors',
